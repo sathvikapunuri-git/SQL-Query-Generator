@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SQL Query Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1>SQL Query Generator</h1>
+
+<div class="container">
+
+    <div class="left">
+        <h3>Problem Statement</h3>
+
+        <textarea id="inputText"
+        placeholder="Enter your requirement here"></textarea>
+
+        <button onclick="generateQuery()">
+            Generate Query
+        </button>
+    </div>
+
+    <div class="right">
+        <h3>Generated SQL Query</h3>
+
+        <textarea id="outputText" readonly></textarea>
+    </div>
+
+</div>
+
+<script>
+function generateQuery() {
+
+    let text =
+    document.getElementById("inputText").value.toLowerCase();
+
+    let query = "";
+
+    if(text.includes("all employees")){
+        query = "SELECT * FROM employees;";
+    }
+    else if(text.includes("salary greater than")){
+        let num = text.match(/\d+/);
+
+        if(num){
+            query =
+            `SELECT * FROM employees WHERE salary > ${num[0]};`;
+        }
+    }
+    else if(text.includes("salary less than")){
+        let num = text.match(/\d+/);
+
+        if(num){
+            query =
+            `SELECT * FROM employees WHERE salary < ${num[0]};`;
+        }
+    }
+    else{
+        query = "-- Query not recognized";
+    }
+
+    document.getElementById("outputText").value = query;
+}
+</script>
+
+</body>
+</html>
